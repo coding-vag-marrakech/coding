@@ -1,0 +1,16 @@
+name: Renommer en index.html
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv coding-vag-coding-bwhdw.html index.html
+          git rm .github/workflows/rename-index.yml
+          git commit -m "Renommer le site exporté en index.html"
+          git push
